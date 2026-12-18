@@ -6,14 +6,13 @@ from constants import MEAN_NOISE, N_SAMPLES, STD_NOISE
 from sklearn.model_selection import train_test_split
 from utils_files import clean_filename
 
+def bayes_predictor(x):
+    return -3 * x - (x / 2) ** 2 + 500
 
 def main():
     print(f"Create dataset with {STD_NOISE} standard deviation, {N_SAMPLES} samples")
 
     rng = np.random.default_rng()
-
-    def bayes_predictor(x):
-        return -3 * x - (x / 2) ** 2 + 500
 
     # temperature in degree
     temperature = rng.uniform(-5, 35, N_SAMPLES)
