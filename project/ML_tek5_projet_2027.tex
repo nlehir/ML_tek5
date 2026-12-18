@@ -35,7 +35,7 @@ BCOR5mm, % Binding correction
 
 \section{\color{Blue}Introduction}
 
-In this project we explore various branches of machine learning, in an attempt to give an partial overview of the domain. The studied datasets are chosen in order to provide interesting problems, while at the same time not requiring a computing power that would be forbidding for general use hardware.
+In this project we explore various branches of machine learning, in an attempt to give a partial overview of the domain. The studied datasets are chosen in order to provide interesting problems, while at the same time not requiring a computing power that would be forbidding for general use hardware.
 
 You are encouraged to explore and test various approaches, found both by researching literature and proposing original, personal methods.
 
@@ -63,7 +63,7 @@ There will be a final defense to present your work. Please make a couple of slid
 \subsubsection{Repository}%
 \label{ssub:Repository}
 
-The project consists in several independent exercises. \textbf{Before the defense, please send me your repo url}, so that I can browse the code. You can push your work to the Epitech repo dedicated to the project, inside the course team. Please do not send a fork of the course repo, with some added files. Instead, make a repo containing only your project files.
+The project consists in several independent exercises. \textbf{Before the defense, please send me a zip of your repo}. Please do not send a fork of the course repo, with some added files. Instead, make a repo containing only your project files.
 
 \subsubsection{Usage of AI}
 \label{ssub:Guidelines}
@@ -76,7 +76,7 @@ As this course is not a production course, I encourage you to take it as an oppo
 All processing should be made with python3. Please include only \textbf{only technical} information in the defense.
 \\
 
-During the defense, what is expected is that you explain your process to arrive to the results. Unsuccessful trials and methods are welcome ! It is very important to draw \textbf{conclusions} for each task. For each task, please include some short docstrings (if using scripts) or markdown (if using notebooks) that make it easier to browse the code.
+During the defense, what is expected is that you explain your process to arrive to the results. Unsuccessful trials and methods are welcome ! It is very important to draw \textbf{conclusions} for each task.
 
 \begin{itemize}
     \item \textbf{mandatory:} for  each task (except for \ref{sub:ml}):
@@ -121,7 +121,7 @@ Why is gradient descent usually not performed on hyperparameters ?
 As we have seen during the course, we can reach more than $0.99$ of test accuracy in a couple of minutes on a laptop on the MNIST dataset (\url{https://en.wikipedia.org/wiki/MNIST_database}). However, in many machine learning applications, especially in embedded systems, there is a need to optimize the learning time and also the inference time.
 \\
 
-Look for the \textbf{fastest possible way} to reach a $0.97$ test accuracy, on a given hardware of your choice. The hardware that you use may be your laptop 
+Look for the \textbf{fastest possible way} to reach a $0.98$ test accuracy, on a given hardware of your choice. The hardware that you use may be your laptop 
 (you can also compare two laptops). You need to briefly present the hardware used (type of processor, frequency, number of cores, etc)
 
 In this exercise, what we measure is the complete learning procedure: data loading $+$ optimization time. We would like to \textbf{accelerate} it. Please also monitor the impact of the various methods on the \textbf{inference time}.
@@ -130,6 +130,7 @@ In this exercise, what we measure is the complete learning procedure: data loadi
 \begin{itemize}
     \item the learning rate, and plot the time to reach the target accuracy as a function of the learning rate. 
     \item the numerical precision and / or type of the numbers used at various stages of the pipeline
+    \item the neural network architecture.
     \item these are just 2 possible examples amongst many possibilities. Please come up with other variables to explore !
 \end{itemize}
 Profile learning and inference (for instance with torch profilers and trace visualization with perfetto) and explore any acceleration method available. Provide \textbf{visual representations} of the trade-offs and of the impact of the various parameters. You can for instance isolate one parameter of the learning process, like the learning rate, and plot the time to reach the target accuracy as a function of the learning rate. But this is just one possible example amongst many possibilities.
@@ -189,6 +190,9 @@ The problem of audio stem separation is not an easy one. We can not expect to ea
 In most industrial applications, people usually start from a pretrained architecture, and fine tune from there (meaning, they retrain the model, using the pretrained one as an initialisation), using their own particular dataset.
 
 Still, in this step, we will try to see which results we can get by training a neural network from scratch, to witness this difficulty directly. Train a small neural network (a small number of layers at most) add it to the GUI and compare the results to the simple benchmark. You should try several datasets, depending on you hardware constraints. An example, small dataset can be fetch using \textbf{0\textunderscore download\textunderscore data.py}. You may experiment with data augmentation methods.
+\\
+
+Note that I shared a folder \textbf{uvr\textunderscore examples.zip}, with some audio example for the benchmark, a small neural network trained from scratch, and a well-performing model (Inst HQ3).
 
 \subsubsection{Fine tuning a pre-trained model on a degraded audio}%
 \label{ssub:fine_tune}
@@ -255,7 +259,7 @@ These steps are an example installation, I tested it on Ubuntu $24.04$, with a $
 \subsection{GUI and usage.}%
 \label{app:uvr_gui}
 
-The GUI can be seen on figure \ref{fig:uvr_gui}. To start processing audio, you will need to download a model. While several model types are available in UVR, we will focus on MDX-Net models (but do not hesitate to explore the other ones if you are interested). After selecting MDX-Net in the "Choose process method", you can open the "Choose MDX-Net model" drop-down and open the model download center. There, you can for instance use "UVR-MDX-NET Inst HQ 3". The .onnx model will be stored in models/MDX\textunderscore Net\textunderscore Models/UVR-MDX-NET-Inst\textunderscore HQ\textunderscore 3.onnx. After that, you can start processing audio.
+The GUI can be seen on figure \ref{fig:uvr_gui}. To start processing audio, you will need to download a model. While several model types are available in UVR, we will focus on MDX-Net models. After selecting MDX-Net in the "Choose process method", you can open the "Choose MDX-Net model" drop-down and open the model download center. There, you can for instance use "UVR-MDX-NET Inst HQ 3". The .onnx model will be stored in models/MDX\textunderscore Net\textunderscore Models/UVR-MDX-NET-Inst\textunderscore HQ\textunderscore 3.onnx. After that, you can start processing audio.
 
 \subsection{Models}%
 \label{app:uvr_models}
