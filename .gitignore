@@ -34,7 +34,7 @@ code/**/*.pdf
 
 # Day 1
 code/day_1/linear_regression/**/*.npy
-code/day_1/linear_regression/**/*solution*
+# code/day_1/linear_regression/**/*solution*
 
 # Day 2
 code/day_2/2_neural_networks/mnist/data/*.npy
